@@ -65,11 +65,10 @@ Plan: `docs/maintenance/refactoring_plan_v4.1.0.md` (WS-0..WS-5).
 
 ## Operational Status
 
-- **Active Phase**: None — v5.1.0 is live on GitHub and PyPI
+- **Active Phase**: None — **v5.1.1** is live on GitHub and PyPI
 - **Current Metrics**: Package 208/208 tests; framework 37/37 tests; ruff
   check+format clean; quality 94.7
-- **Pending**: prepare the next release (recommended **5.1.1**); the one-time
-  PyPI Trusted Publisher and GitHub `pypi` environment are configured
-  (2026-11-29); sibling framework rollout is complete
-- **Known**: `.github/workflows/release.yml` is active and OIDC publishing is
-  ready; the next tag is the first end-to-end test.
+- **Pending**: none in-repo; optional ecosystem F5 / docstring section analysis
+  owned by sibling repos
+- **Known**: `.github/workflows/release.yml` completed its first end-to-end run
+  with OIDC publishing and release assets.

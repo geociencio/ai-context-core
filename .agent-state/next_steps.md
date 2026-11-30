@@ -5,13 +5,23 @@
 ## 🚀 Handover (next session)
 
 - [x] `sec_interp` and `qgis-plugin-manager` are pinned to framework **v1.4.2**
-  and clean (verified 2026-10-25).
-- [x] PyPI `ai-context-core==5.1.0` is live (confirmed by the maintainer).
-- [x] PyPI Trusted Publisher configured by the maintainer and GitHub `pypi`
-  environment created (verified 2026-11-29).
-- [ ] Prepare the next release: bump **5.1.1** (recommended), finalize the
-  CHANGELOG/release notes and push the tag.
+  and clean.
+- [x] **v5.1.1 released** to GitHub and PyPI via Trusted Publishing (OIDC).
+- [x] PyPI Trusted Publisher and GitHub `pypi` environment configured (2026-11-29).
+- [ ] No in-repo blockers; next work is optional (ecosystem F5, docstring
+  section analysis in `qgis-plugin-analyzer`).
 - [ ] Resume with `/start-session`.
+
+## ✅ Released — v5.1.1 Release Automation & Context Integrity
+
+- **Status**: ✅ **Released 2026-11-29** — tag `v5.1.1`; GitHub Release with
+  wheel/sdist; **PyPI 5.1.1** live.
+- 208 tests, 90% coverage, Ruff clean, CI 3.9–3.13 green.
+- **Release workflow**: `verify-build`, `publish-pypi` (OIDC) and `attach-assets`
+  all succeeded on the first end-to-end run.
+- **Fixes**: deterministic project tree; read-only `context --check`; artifact
+  hashes detect manual edits; external `context_docs` regression coverage.
+- Details: `docs/releases/notes/v5.1.1.md`.
 
 ## ✅ Released — agentic-forge v1.4.0 → v1.4.2
 
@@ -137,17 +147,16 @@
 
 ## 🎯 Immediate Next Steps
 
-- [x] **Manual (maintainer)**: v5.1.0 is live on PyPI.
-- [ ] **One-time (maintainer)**: configure PyPI Trusted Publishing and the GitHub
-  `pypi` environment before the next tag (see `docs/release_process_ai.md`).
+- [x] **Release**: v5.1.1 is live on PyPI with GitHub wheel/sdist assets.
+- [x] **Trusted Publishing**: configured and validated end-to-end (`publish-pypi` success).
 - [x] **Cross-repo (agentic-forge)**: `sec_interp` and `qgis-plugin-manager` are
   pinned to v1.4.2 and clean.
 - [ ] **Cross-repo (F5)**: remaining ecosystem alignment owned by
   `qgis-plugin-analyzer` and `sec_interp`.
 
-_PyPI uploads are automated by `.github/workflows/release.yml` after the trusted
-publisher is configured; publishing the GitHub draft is the human gate. A local
-`UV_PUBLISH_TOKEN` fallback remains documented for Actions outages._
+_PyPI uploads are automated by `.github/workflows/release.yml`; publishing the
+GitHub draft remains the human approval gate. A local `UV_PUBLISH_TOKEN` fallback
+remains documented for Actions outages._
 
 ## 📋 Future Enhancements
 
@@ -181,7 +190,7 @@ invalidate the module cache via the F1 cache-fingerprint fix.)
 
 ---
 
-**Session Status:** agentic-forge v1.4.2 released and pinned; v5.1.0 is live on
-PyPI. The automated release workflow (Trusted Publishing + version guard) is in
-place; the remaining step is the one-time PyPI/GitHub environment configuration.
-No in-repo phase active.
+**Session Status:** v5.1.1 is live on GitHub and PyPI; Trusted Publishing and the
+release workflow completed their first end-to-end run. No in-repo blockers;
+remaining work is ecosystem F5 or docstring-section analysis in the sibling
+analyzer.
