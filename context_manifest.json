@@ -1,19 +1,19 @@
 {
-  "total_tokens": 2107,
+  "total_tokens": 2082,
   "header_tokens": 19,
   "budget": 8000,
   "sections": {
     "structure": 337,
     "metrics": 99,
     "dependencies": 1471,
-    "git": 181
+    "git": 156
   },
   "truncated": false,
   "_meta": {
     "source": "builtin",
     "schema": 1,
     "tool_version": "5.1.0",
-    "git_sha": "855109b092ab192ab76cd0a7f1518fff6f866ad1",
+    "git_sha": "b91b6da075463930d2ed85ae9172a511110a2cc8",
     "content_hash": "sha256:0d5685e1336bfe452663ba93737266132e73f22c25667f4e2cfe0e799ab995cd",
     "render_fingerprint": "sha256:73110bc8412f2194201c21f89fbb1fe1a06e116612d8d28fe8436ddb4c60d028",
     "config_hash": "dc64a6763a64a5cf",

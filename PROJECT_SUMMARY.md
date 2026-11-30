@@ -1,5 +1,5 @@
 # PROJECT SUMMARY - ai-context-core
-Analysis Date: 2026-11-12 20:11:24
+Analysis Date: 2026-11-29 21:51:12
 Analyzer Version: 5.1.0 (Ai-Context-Core)
 
 ## 📊 KEY METRICS
@@ -261,9 +261,9 @@ Analyzer Version: 5.1.0 (Ai-Context-Core)
 ## 🚨 CRITICAL ISSUES
 
 ### 🔄 Circular Dependencies:
-- src/ai_context_core/analyzer/builders/reporting.py -> src/ai_context_core/analyzer/builders/summary_generator.py
-- src/ai_context_core/analyzer/builders/aggregator.py -> src/ai_context_core/analyzer/builders/dependencies.py -> src/ai_context_core/analyzer/builders/reporting.py -> src/ai_context_core/analyzer/builders/summary_generator.py -> src/ai_context_core/analyzer/builders/__init__.py
-- src/ai_context_core/analyzer/builders/dependencies.py -> src/ai_context_core/analyzer/builders/reporting.py -> src/ai_context_core/analyzer/builders/summary_generator.py -> src/ai_context_core/analyzer/builders/__init__.py
+- src/ai_context_core/analyzer/__init__.py -> src/ai_context_core/analyzer/providers/worker.py
+- src/ai_context_core/context/verify.py -> src/ai_context_core/context/freshness.py
+- src/ai_context_core/analyzer/__init__.py -> src/ai_context_core/analyzer/engine.py -> src/ai_context_core/analyzer/builders/dependencies.py -> src/ai_context_core/analyzer/builders/reporting.py
 
 ## 💡 MAIN RECOMMENDATIONS
 ### src/ai_context_core/analyzer/builders/algorithms.py
@@ -283,14 +283,13 @@ Analyzer Version: 5.1.0 (Ai-Context-Core)
 - `src/ai_context_core/analyzer/reporting.py` (23 commits)
 - `src/ai_context_core/analyzer/ast_utils.py` (21 commits)
 ### Recent Churn (30 days):
-- Total lines changed: 10969 (analyzed code)
-- Total lines changed (all tracked): 12091
+- Total lines changed: 2049 (analyzed code)
+- Total lines changed (all tracked): 2068
 - Top churned files:
-  - `project_context.json` (+4172 -4000, 8172)
-  - `symbols.json` (+361 -120, 481)
-  - `docs/reviews/audit_repository_v510.md` (+403 -11, 414)
-  - `docs/reviews/audit_agentic_forge_v1.2.0.md` (+260 -13, 273)
-  - `docs/release_process_ai.md` (+178 -84, 262)
+  - `project_context.json` (+488 -1513, 2001)
+  - `PROJECT_SUMMARY.md` (+13 -11, 24)
+  - `AI_CONTEXT.md` (+9 -9, 18)
+  - `context_manifest.json` (+3 -3, 6)
 
 ## 📈 COMPLEXITY DISTRIBUTION
 - **Avg Cyclomatic Complexity**: 6.97
