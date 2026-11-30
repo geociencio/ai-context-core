@@ -1,6 +1,6 @@
 # PROJECT SUMMARY - ai-context-core
-Analysis Date: 2026-11-29 22:13:52
-Analyzer Version: 5.1.0 (Ai-Context-Core)
+Analysis Date: 2026-11-29 22:36:35
+Analyzer Version: 5.1.1 (Ai-Context-Core)
 
 ## 📊 KEY METRICS
 - **ai-ctx Quality Score**: 94.7/100
@@ -116,7 +116,7 @@ Analyzer Version: 5.1.0 (Ai-Context-Core)
                 v2.5.1.md
                 v2.5.2.md
                 v3.0.0.md
-                ... (+16 more)
+                ... (+17 more)
             walkthroughs/
                 v3.1.0-walkthrough.md
         reports/
@@ -284,14 +284,14 @@ Analyzer Version: 5.1.0 (Ai-Context-Core)
 - `src/ai_context_core/analyzer/reporting.py` (23 commits)
 - `src/ai_context_core/analyzer/ast_utils.py` (21 commits)
 ### Recent Churn (30 days):
-- Total lines changed: 4071 (analyzed code)
-- Total lines changed (all tracked): 4143
+- Total lines changed: 5705 (analyzed code)
+- Total lines changed (all tracked): 5861
 - Top churned files:
-  - `project_context.json` (+1384 -2508, 3892)
-  - `AI_CONTEXT.md` (+26 -27, 53)
-  - `src/ai_context_core/analyzer/providers/fs_tree.py` (+19 -27, 46)
-  - `PROJECT_SUMMARY.md` (+23 -22, 45)
-  - `context_manifest.json` (+9 -9, 18)
+  - `project_context.json` (+1956 -3004, 4960)
+  - `docs/maintenance/AI_CONTEXT_CORE_REVIEW.md` (+256 -0, 256)
+  - `symbols.json` (+72 -39, 111)
+  - `AI_CONTEXT.md` (+44 -42, 86)
+  - `PROJECT_SUMMARY.md` (+41 -38, 79)
 
 ## 📈 COMPLEXITY DISTRIBUTION
 - **Avg Cyclomatic Complexity**: 6.99
