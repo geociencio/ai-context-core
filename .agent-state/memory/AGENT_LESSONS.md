@@ -31,6 +31,24 @@ Structured technical lessons and user preferences for `ai-context-core`. Entries
 
 ## Technical Lessons
 
+- date: 2026-11-29
+  category: TESTING
+  topic: A check command must not regenerate before checking
+  lesson: "`ai-ctx context --check` regenerated `AI_CONTEXT.md` before verifying, so it reported fresh even after a manual edit; `verify` also hashed only inputs, not rendered artifacts."
+  action: "Keep `--check` read-only and record hashes of rendered artifacts in the manifest; test the tampered-artifact case, not only changed sources."
+
+- date: 2026-11-29
+  category: TOOLING
+  topic: External binaries make golden reports environment-dependent
+  lesson: "The tree renderer used the `tree` binary when present; GitHub runners produced box-drawing output while local machines used the indented fallback, breaking golden CI."
+  action: "Render artifacts with the standard library only; add a fake-binary regression test when removing an external tool dependency."
+
+- date: 2026-11-29
+  category: AGENTIC_SYSTEM
+  topic: Trusted Publishing needs both sides configured
+  lesson: "PyPI OIDC publishing requires a PyPI publisher and a matching GitHub environment (`pypi`); the release workflow only succeeds when the environment name matches exactly."
+  action: "Create the GitHub environment and verify owner/repo/workflow/environment on PyPI before the first tag; use the draft release as the approval gate."
+
 - date: 2026-10-19
   category: ARCHITECTURE
   topic: Removing a shared skill is a breaking change

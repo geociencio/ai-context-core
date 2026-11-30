@@ -1,5 +1,5 @@
 # PROJECT SUMMARY - ai-context-core
-Analysis Date: 2026-11-29 22:36:35
+Analysis Date: 2026-11-29 22:40:53
 Analyzer Version: 5.1.1 (Ai-Context-Core)
 
 ## 📊 KEY METRICS
@@ -65,8 +65,8 @@ Analyzer Version: 5.1.1 (Ai-Context-Core)
                     initial_prompt.md
     dist/
         .gitignore
-        ai_context_core-5.1.0-py3-none-any.whl
-        ai_context_core-5.1.0.tar.gz
+        ai_context_core-5.1.1-py3-none-any.whl
+        ai_context_core-5.1.1.tar.gz
     docs/
         AGENTIC_FORGE_ADOPTION.md
         AGENTIC_IMPLEMENTATION_GUIDE.md
@@ -99,7 +99,7 @@ Analyzer Version: 5.1.1 (Ai-Context-Core)
             agentic_forge_v1.4.0_hardening.md
             analysis_report.md
             bug_report_v320.md
-            ... (+18 more)
+            ... (+19 more)
             v321_fix/
                 implementation_plan.md
                 walkthrough.md
@@ -262,7 +262,7 @@ Analyzer Version: 5.1.1 (Ai-Context-Core)
 ## 🚨 CRITICAL ISSUES
 
 ### 🔄 Circular Dependencies:
-- src/ai_context_core/analyzer/builders/summary_generator.py -> src/ai_context_core/analyzer/builders/__init__.py
+- src/ai_context_core/analyzer/builders/reporting.py -> src/ai_context_core/analyzer/builders/summary_generator.py
 - src/ai_context_core/analyzer/builders/aggregator.py -> src/ai_context_core/analyzer/builders/dependencies.py -> src/ai_context_core/analyzer/builders/reporting.py -> src/ai_context_core/analyzer/builders/summary_generator.py -> src/ai_context_core/analyzer/builders/__init__.py
 - src/ai_context_core/analyzer/builders/reporting.py -> src/ai_context_core/analyzer/builders/summary_generator.py -> src/ai_context_core/analyzer/builders/__init__.py
 
@@ -284,14 +284,14 @@ Analyzer Version: 5.1.1 (Ai-Context-Core)
 - `src/ai_context_core/analyzer/reporting.py` (23 commits)
 - `src/ai_context_core/analyzer/ast_utils.py` (21 commits)
 ### Recent Churn (30 days):
-- Total lines changed: 5705 (analyzed code)
-- Total lines changed (all tracked): 5861
+- Total lines changed: 6788 (analyzed code)
+- Total lines changed (all tracked): 6996
 - Top churned files:
-  - `project_context.json` (+1956 -3004, 4960)
+  - `project_context.json` (+2450 -3450, 5900)
   - `docs/maintenance/AI_CONTEXT_CORE_REVIEW.md` (+256 -0, 256)
-  - `symbols.json` (+72 -39, 111)
-  - `AI_CONTEXT.md` (+44 -42, 86)
-  - `PROJECT_SUMMARY.md` (+41 -38, 79)
+  - `symbols.json` (+74 -41, 115)
+  - `AI_CONTEXT.md` (+52 -50, 102)
+  - `PROJECT_SUMMARY.md` (+51 -48, 99)
 
 ## 📈 COMPLEXITY DISTRIBUTION
 - **Avg Cyclomatic Complexity**: 6.99
