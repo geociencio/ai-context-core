@@ -1,23 +1,27 @@
 {
-  "total_tokens": 2082,
+  "total_tokens": 2114,
   "header_tokens": 19,
   "budget": 8000,
   "sections": {
     "structure": 337,
     "metrics": 99,
-    "dependencies": 1471,
-    "git": 156
+    "dependencies": 1486,
+    "git": 173
   },
   "truncated": false,
   "_meta": {
     "source": "builtin",
     "schema": 1,
     "tool_version": "5.1.0",
-    "git_sha": "785504ad432b8f30ff9265250e9097d01e43ce7d",
-    "content_hash": "sha256:41fa1c050f6b4ff08f57e7c8554e74aeabcf05219a24b6da816a191f8dd23b2c",
-    "render_fingerprint": "sha256:5dc2ee264dde038adbb1725b961d866c7a4b3e37ed30fed1ab729886628e6cdc",
+    "git_sha": "df6060a94cee8c2c504f15b6d9a1d68128d9c48f",
+    "content_hash": "sha256:1ebd1c4cd059e4bd85310241e5630d31caf113e5a6b48e45980829b993d08cec",
+    "render_fingerprint": "sha256:c11a4f0bd4ee35c2f5311abaa98ee5354bd34e8d5866a9e7af0dbb98b56a42b3",
     "config_hash": "dc64a6763a64a5cf",
     "include_md": [],
-    "symbols_present": true
+    "symbols_present": true,
+    "artifact_hashes": {
+      "AI_CONTEXT.md": "sha256:71ca53807f72b5806d4f4372395ba690c625207f726b5627a235dd6c7391fcf4",
+      "project_context.json": "sha256:ae5a780cdb871c4c7a009eef1db2c80a9cf54a08042923f0b28791e79d709ede"
+    }
   }
 }

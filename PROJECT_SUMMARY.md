@@ -1,11 +1,11 @@
 # PROJECT SUMMARY - ai-context-core
-Analysis Date: 2026-11-29 21:51:12
+Analysis Date: 2026-11-29 22:13:52
 Analyzer Version: 5.1.0 (Ai-Context-Core)
 
 ## 📊 KEY METRICS
 - **ai-ctx Quality Score**: 94.7/100
-- **Source Lines (SLOC)**: 4,256
-- **Total Physical Lines**: 6,931
+- **Source Lines (SLOC)**: 4,298
+- **Total Physical Lines**: 7,006
 - **Maintainability**: 54.8
 - **Test Files**: 51 test files
 - _Note: the ai-ctx Quality Score is a heuristic, non-canonical metric._
@@ -16,7 +16,7 @@ Analyzer Version: 5.1.0 (Ai-Context-Core)
 - Tests: +10.0
 
 ## 📁 STRUCTURE
-**Total Modules**: 106
+**Total Modules**: 107
 
 ```tree
 ./
@@ -92,14 +92,14 @@ Analyzer Version: 5.1.0 (Ai-Context-Core)
                 phase8_task.md
                 phase8_walkaround.md
         maintenance/
+            AI_CONTEXT_CORE_REVIEW.md
             agentic_forge_p0_quality_gates.md
             agentic_forge_qgis_plugin_manager_reconciliation.md
             agentic_forge_release_package_proposal.md
             agentic_forge_v1.4.0_hardening.md
             analysis_report.md
             bug_report_v320.md
-            bug_report_v321_aggregation.md
-            ... (+17 more)
+            ... (+18 more)
             v321_fix/
                 implementation_plan.md
                 walkthrough.md
@@ -205,6 +205,7 @@ Analyzer Version: 5.1.0 (Ai-Context-Core)
                 profiles/
             context/
                 __init__.py
+                artifacts.py
                 budget.py
                 freshness.py
                 health.py
@@ -261,9 +262,9 @@ Analyzer Version: 5.1.0 (Ai-Context-Core)
 ## 🚨 CRITICAL ISSUES
 
 ### 🔄 Circular Dependencies:
-- src/ai_context_core/analyzer/__init__.py -> src/ai_context_core/analyzer/providers/worker.py
-- src/ai_context_core/context/verify.py -> src/ai_context_core/context/freshness.py
-- src/ai_context_core/analyzer/__init__.py -> src/ai_context_core/analyzer/engine.py -> src/ai_context_core/analyzer/builders/dependencies.py -> src/ai_context_core/analyzer/builders/reporting.py
+- src/ai_context_core/analyzer/builders/summary_generator.py -> src/ai_context_core/analyzer/builders/__init__.py
+- src/ai_context_core/analyzer/builders/aggregator.py -> src/ai_context_core/analyzer/builders/dependencies.py -> src/ai_context_core/analyzer/builders/reporting.py -> src/ai_context_core/analyzer/builders/summary_generator.py -> src/ai_context_core/analyzer/builders/__init__.py
+- src/ai_context_core/analyzer/builders/reporting.py -> src/ai_context_core/analyzer/builders/summary_generator.py -> src/ai_context_core/analyzer/builders/__init__.py
 
 ## 💡 MAIN RECOMMENDATIONS
 ### src/ai_context_core/analyzer/builders/algorithms.py
@@ -283,14 +284,15 @@ Analyzer Version: 5.1.0 (Ai-Context-Core)
 - `src/ai_context_core/analyzer/reporting.py` (23 commits)
 - `src/ai_context_core/analyzer/ast_utils.py` (21 commits)
 ### Recent Churn (30 days):
-- Total lines changed: 2049 (analyzed code)
-- Total lines changed (all tracked): 2068
+- Total lines changed: 4071 (analyzed code)
+- Total lines changed (all tracked): 4143
 - Top churned files:
-  - `project_context.json` (+488 -1513, 2001)
-  - `PROJECT_SUMMARY.md` (+13 -11, 24)
-  - `AI_CONTEXT.md` (+9 -9, 18)
-  - `context_manifest.json` (+3 -3, 6)
+  - `project_context.json` (+1384 -2508, 3892)
+  - `AI_CONTEXT.md` (+26 -27, 53)
+  - `src/ai_context_core/analyzer/providers/fs_tree.py` (+19 -27, 46)
+  - `PROJECT_SUMMARY.md` (+23 -22, 45)
+  - `context_manifest.json` (+9 -9, 18)
 
 ## 📈 COMPLEXITY DISTRIBUTION
-- **Avg Cyclomatic Complexity**: 6.97
+- **Avg Cyclomatic Complexity**: 6.99
 - **Max Complexity**: 24

@@ -2306,6 +2306,24 @@
       "line": 1
     },
     {
+      "name": "src/ai_context_core/context/artifacts.py",
+      "kind": "module",
+      "file": "src/ai_context_core/context/artifacts.py",
+      "line": 1
+    },
+    {
+      "name": "hash_artifact",
+      "kind": "function",
+      "file": "src/ai_context_core/context/artifacts.py",
+      "line": 17
+    },
+    {
+      "name": "artifact_report",
+      "kind": "function",
+      "file": "src/ai_context_core/context/artifacts.py",
+      "line": 30
+    },
+    {
       "name": "src/ai_context_core/context/budget.py",
       "kind": "module",
       "file": "src/ai_context_core/context/budget.py",
@@ -2369,7 +2387,7 @@
       "name": "verify_context",
       "kind": "function",
       "file": "src/ai_context_core/context/freshness.py",
-      "line": 22
+      "line": 23
     },
     {
       "name": "src/ai_context_core/context/health.py",
@@ -2561,19 +2579,19 @@
       "name": "to_dict",
       "kind": "method",
       "file": "src/ai_context_core/model/analysis_result.py",
-      "line": 42
+      "line": 45
     },
     {
       "name": "AnalysisResult",
       "kind": "class",
       "file": "src/ai_context_core/model/analysis_result.py",
-      "line": 58
+      "line": 62
     },
     {
       "name": "with_meta",
       "kind": "method",
       "file": "src/ai_context_core/model/analysis_result.py",
-      "line": 69
+      "line": 73
     },
     {
       "name": "src/ai_context_core/sources/__init__.py",
@@ -2723,25 +2741,25 @@
       "name": "enrich_context",
       "kind": "function",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 24
+      "line": 30
     },
     {
       "name": "_ensure_defaults",
       "kind": "function",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 62
+      "line": 68
     },
     {
       "name": "compile_context",
       "kind": "function",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 77
+      "line": 83
     },
     {
       "name": "render_context",
       "kind": "function",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 112
+      "line": 118
     }
   ],
   "references": [
@@ -3601,29 +3619,29 @@
       "line": 39
     },
     {
-      "name": "load_config",
+      "name": "check",
       "file": "src/ai_context_core/cli/commands/analyze.py",
       "line": 80
     },
     {
-      "name": "compile_context",
+      "name": "verify_context",
       "file": "src/ai_context_core/cli/commands/analyze.py",
       "line": 83
     },
     {
+      "name": "load_config",
+      "file": "src/ai_context_core/cli/commands/analyze.py",
+      "line": 90
+    },
+    {
+      "name": "compile_context",
+      "file": "src/ai_context_core/cli/commands/analyze.py",
+      "line": 93
+    },
+    {
       "name": "render_context",
       "file": "src/ai_context_core/cli/commands/analyze.py",
-      "line": 91
-    },
-    {
-      "name": "check",
-      "file": "src/ai_context_core/cli/commands/analyze.py",
-      "line": 111
-    },
-    {
-      "name": "verify_context",
-      "file": "src/ai_context_core/cli/commands/analyze.py",
-      "line": 114
+      "line": 101
     },
     {
       "name": "list_profiles",
@@ -3826,6 +3844,11 @@
       "line": 25
     },
     {
+      "name": "hash_artifact",
+      "file": "src/ai_context_core/context/artifacts.py",
+      "line": 43
+    },
+    {
       "name": "TokenBudget",
       "file": "src/ai_context_core/context/budget.py",
       "line": 53
@@ -3908,32 +3931,37 @@
     {
       "name": "read_recorded_meta",
       "file": "src/ai_context_core/context/freshness.py",
-      "line": 35
+      "line": 36
     },
     {
       "name": "compute_content_hash",
       "file": "src/ai_context_core/context/freshness.py",
-      "line": 37
+      "line": 38
     },
     {
       "name": "_symbols_report",
       "file": "src/ai_context_core/context/freshness.py",
-      "line": 39
+      "line": 40
+    },
+    {
+      "name": "artifact_report",
+      "file": "src/ai_context_core/context/freshness.py",
+      "line": 41
     },
     {
       "name": "load_config",
       "file": "src/ai_context_core/context/freshness.py",
-      "line": 58
+      "line": 61
     },
     {
       "name": "compute_config_fingerprint",
       "file": "src/ai_context_core/context/freshness.py",
-      "line": 61
+      "line": 64
     },
     {
       "name": "compute_render_fingerprint",
       "file": "src/ai_context_core/context/freshness.py",
-      "line": 69
+      "line": 72
     },
     {
       "name": "verify_context",
@@ -4143,12 +4171,12 @@
     {
       "name": "Provenance",
       "file": "src/ai_context_core/model/analysis_result.py",
-      "line": 67
+      "line": 71
     },
     {
       "name": "Provenance",
       "file": "src/ai_context_core/model/analysis_result.py",
-      "line": 67
+      "line": 71
     },
     {
       "name": "AnalysisResult",
@@ -4268,46 +4296,51 @@
     {
       "name": "_ensure_defaults",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 58
+      "line": 64
     },
     {
       "name": "AnalysisResult",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 85
+      "line": 91
     },
     {
       "name": "resolve_source",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 99
+      "line": 105
     },
     {
       "name": "enrich_context",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 108
+      "line": 114
     },
     {
       "name": "AnalysisResult",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 113
+      "line": 119
     },
     {
       "name": "compute_content_hash",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 148
+      "line": 154
     },
     {
       "name": "compute_config_fingerprint",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 150
+      "line": 156
     },
     {
       "name": "compute_render_fingerprint",
       "file": "src/ai_context_core/sources/pipeline.py",
-      "line": 153
+      "line": 159
+    },
+    {
+      "name": "hash_artifact",
+      "file": "src/ai_context_core/sources/pipeline.py",
+      "line": 181
     }
   ],
   "_meta": {
-    "content_hash": "sha256:41fa1c050f6b4ff08f57e7c8554e74aeabcf05219a24b6da816a191f8dd23b2c",
+    "content_hash": "sha256:1ebd1c4cd059e4bd85310241e5630d31caf113e5a6b48e45980829b993d08cec",
     "tool_version": "5.1.0"
   }
 }

@@ -2,17 +2,17 @@
   "version": "1.0",
   "project": "ai-context-core",
   "summary": {
-    "test_count": 205,
-    "tests_ok": 205,
+    "test_count": 208,
+    "tests_ok": 208,
     "quality_score_latest": 94.7,
     "maintainability_score": 54.8,
-    "avg_complexity": 6.97,
+    "avg_complexity": 6.99,
     "max_complexity": 24
   },
   "last_session": {
     "date": "2026-11-29",
     "topic": "sync_metrics_auto",
-    "tests_ok": 205,
+    "tests_ok": 208,
     "quality_score": 94.7,
     "status": "SUCCESS"
   },
