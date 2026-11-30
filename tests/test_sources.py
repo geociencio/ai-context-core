@@ -202,6 +202,22 @@ def test_compile_context_enriches_external(tmp_path):
     assert "manual_notes" in result.data
 
 
+def test_external_source_embeds_context_docs(tmp_path):
+    from ai_context_core.sources.pipeline import render_context
+
+    (tmp_path / "ARCHITECTURE.md").write_text(
+        "# Architecture\n\nCURATED_TOKEN_EXTERNAL\n", encoding="utf-8"
+    )
+    _write_external(tmp_path, _external_payload())
+    config = {"context_docs": ["ARCHITECTURE.md"]}
+
+    result = compile_context(tmp_path, config, "external")
+    assert "CURATED_TOKEN_EXTERNAL" in result.data["manual_notes"]
+
+    render_context(result, tmp_path, config)
+    assert "CURATED_TOKEN_EXTERNAL" in (tmp_path / "AI_CONTEXT.md").read_text(encoding="utf-8")
+
+
 def test_external_source_missing_output_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         ExternalSource(tmp_path, {}).collect()

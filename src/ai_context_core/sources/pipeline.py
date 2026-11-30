@@ -14,7 +14,13 @@ from typing import Any, Dict, List, Optional
 from ..analyzer.builders import reporting
 from ..analyzer.providers import context_fields, fs_utils, git_analysis
 from ..analyzer.providers.fs_cache import compute_config_fingerprint
-from ..context.verify import SYMBOLS, compute_render_fingerprint
+from ..context.artifacts import hash_artifact
+from ..context.verify import (
+    AI_CONTEXT,
+    PROJECT_CONTEXT,
+    SYMBOLS,
+    compute_render_fingerprint,
+)
 from ..model import AnalysisResult
 from .base import resolve_source
 
@@ -159,16 +165,22 @@ def render_context(
 
     manifest = reporting.generate_ai_context(
         data,
-        project_path / "AI_CONTEXT.md",
+        project_path / AI_CONTEXT,
         project_path.name,
         config=config,
         max_tokens=max_tokens,
     )
-    reporting.write_context_manifest(project_path, manifest, result.provenance.to_dict())
-    manifest["_meta"] = result.provenance.to_dict()
 
     meta_payload = result.with_meta()
-    with open(project_path / "project_context.json", "w", encoding="utf-8") as f:
+    with open(project_path / PROJECT_CONTEXT, "w", encoding="utf-8") as f:
         json.dump(meta_payload, f, indent=2, ensure_ascii=False, default=str)
+
+    result.provenance.artifact_hashes = {
+        name: digest
+        for name in (AI_CONTEXT, PROJECT_CONTEXT)
+        if (digest := hash_artifact(project_path / name))
+    }
+    manifest["_meta"] = result.provenance.to_dict()
+    reporting.write_context_manifest(project_path, manifest, result.provenance.to_dict())
 
     return manifest

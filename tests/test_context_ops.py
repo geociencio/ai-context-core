@@ -147,7 +147,9 @@ def test_cli_context_check_gate():
     runner = CliRunner()
     with runner.isolated_filesystem():
         _project(pathlib.Path("."))
-        result = runner.invoke(cli, ["context", "--no-cache", "--source", "builtin", "--check"])
+        generated = runner.invoke(cli, ["context", "--no-cache", "--source", "builtin"])
+        assert generated.exit_code == 0
+        result = runner.invoke(cli, ["context", "--check"])
         assert result.exit_code == 0
         assert "fresh" in result.output.lower()
 

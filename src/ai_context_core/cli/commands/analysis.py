@@ -61,7 +61,7 @@ def analyze_cmd(
     "--check",
     "check",
     is_flag=True,
-    help="Verify freshness after generating; exit 1 if stale (CI)",
+    help="Verify freshness without writing; exit 1 if stale (CI)",
 )
 @click.option(
     "--include-md",

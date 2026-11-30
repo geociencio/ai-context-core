@@ -45,8 +45,9 @@ token-budgeted.
   the total (`total == header + sum(sections)`).
 
 ### Verification & index
-- `ai-ctx verify` exits `1` when the tracked sources changed since the last
-  render (content hash); `ai-ctx context --check` gates CI.
+- `ai-ctx verify` exits `1` when sources/config/embedded docs changed or a
+  rendered artifact was edited (content hash + artifact hashes).
+  `ai-ctx context --check` is the non-writing CI gate.
 - `ai-ctx symbols [--grep]` writes a versioned `symbols.json` (definitions and
   references with `file:line`).
 - `ai-ctx health` reports freshness, token usage, symbol coverage and provenance
@@ -97,7 +98,7 @@ ai-ctx init
 ai-ctx context                       # AI_CONTEXT.md + project_context.json + context_manifest.json
 ai-ctx context --source external     # consume qgis-plugin-analyzer output
 ai-ctx context --max-tokens 8000     # enforce a token budget
-ai-ctx context --check               # generate and assert freshness (CI)
+ai-ctx context --check               # verify freshness without writing (CI)
 
 # 3. Verify and inspect
 ai-ctx verify                        # exit 1 if sources changed since render
@@ -153,7 +154,7 @@ analysis scope (modules, dependency graph, code metrics).
 
 | Command | Description |
 | :--- | :--- |
-| `ai-ctx context` | Compile `AI_CONTEXT.md`, `project_context.json`, `context_manifest.json` (primary path). Options: `--source`, `--max-tokens`, `--check`, `--include-md`, `--no-cache`, `--workers`. |
+| `ai-ctx context` | Compile `AI_CONTEXT.md`, `project_context.json`, `context_manifest.json` (primary path). Options: `--source`, `--max-tokens`, `--check` (verify only, no write), `--include-md`, `--no-cache`, `--workers`. |
 | `ai-ctx analyze` | Run the pipeline and emit `AI_CONTEXT.md`, `PROJECT_SUMMARY.md`, `project_context.json`. Options: `--source`, `--format markdown\|json`, `--include-md`, `--no-cache`, `--workers`. |
 | `ai-ctx verify` | Exit `1` when artifacts are stale relative to the tracked sources. |
 | `ai-ctx symbols` | Build `symbols.json`; `--grep <text>` prints matching `file:line` entries. |

@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Project structure rendering no longer shells out to the external `tree`
   binary. The deterministic Python renderer keeps local, CI and golden reports
   identical across platforms.
+- `ai-ctx context --check` is now read-only: it no longer regenerates and
+  overwrites artifacts before checking. Context manifests record artifact hashes
+  for `AI_CONTEXT.md` and `project_context.json`, so `verify`/`--check` detect
+  manual edits as well as stale sources, config and embedded docs.
 
 ### Changed
 - **Agentic framework v1.4.2**: the `.agent/` submodule is pinned to a hardened

@@ -3,7 +3,10 @@
 import json
 import pathlib
 
+from click.testing import CliRunner
+
 from ai_context_core.analyzer.providers.config_loader import load_config
+from ai_context_core.cli import cli
 from ai_context_core.context.symbol_index import build_symbol_index, write_symbol_index
 from ai_context_core.context.verify import verify_context
 from ai_context_core.sources.pipeline import compile_context, render_context
@@ -106,3 +109,35 @@ def test_verify_legacy_artifacts_fall_back_to_content_hash(tmp_path):
 
     assert report["fresh"] is True
     assert report["legacy"] is True
+
+
+def test_verify_detects_tampered_rendered_artifact(tmp_path):
+    _project(tmp_path)
+    _render(tmp_path)
+    assert verify_context(tmp_path)["fresh"] is True
+
+    ai_context = tmp_path / "AI_CONTEXT.md"
+    ai_context.write_text(
+        ai_context.read_text(encoding="utf-8") + "\n<!-- tampered -->\n",
+        encoding="utf-8",
+    )
+    report = verify_context(tmp_path)
+
+    assert report["fresh"] is False
+    assert "rendered artifact changed" in report["reason"]
+    assert report["artifacts"]["AI_CONTEXT.md"]["fresh"] is False
+
+
+def test_context_check_is_read_only_and_fails_on_tamper(tmp_path):
+    _project(tmp_path)
+    _render(tmp_path)
+
+    ai_context = tmp_path / "AI_CONTEXT.md"
+    tampered = ai_context.read_text(encoding="utf-8") + "\n<!-- tampered -->\n"
+    ai_context.write_text(tampered, encoding="utf-8")
+
+    result = CliRunner().invoke(cli, ["context", "--check", "--path", str(tmp_path)])
+
+    assert result.exit_code == 1
+    assert "Context check failed" in result.output
+    assert ai_context.read_text(encoding="utf-8") == tampered

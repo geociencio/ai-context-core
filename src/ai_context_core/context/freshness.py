@@ -10,6 +10,7 @@ from typing import Any, Dict
 
 from ..analyzer.providers.config_loader import load_config
 from ..analyzer.providers.fs_cache import compute_config_fingerprint
+from .artifacts import artifact_report
 from .verify import (
     TRACKED_ARTIFACTS,
     _symbols_report,
@@ -37,12 +38,14 @@ def verify_context(project_path: pathlib.Path) -> Dict[str, Any]:
     current = compute_content_hash(project_path)
     missing = [name for name in TRACKED_ARTIFACTS if not (project_path / name).exists()]
     symbols = _symbols_report(project_path, current, recorded_meta, missing)
+    artifacts = artifact_report(project_path, recorded_meta)
 
     base_report = {
         "recorded": recorded,
         "current": current,
         "missing": missing,
         "symbols": symbols,
+        "artifacts": artifacts,
         "render_fingerprint": (recorded_meta or {}).get("render_fingerprint"),
         "config_fingerprint": None,
         "legacy": False,
@@ -77,8 +80,18 @@ def verify_context(project_path: pathlib.Path) -> Dict[str, Any]:
     config_equal = not recorded_config_hash or recorded_config_hash == current_config_hash
     fingerprint_equal = legacy or recorded_fingerprint == current_fingerprint
     symbols_ok = symbols["fresh"] is not False
+    artifacts_ok = artifacts is None or all(item["fresh"] for item in artifacts.values())
 
-    fresh = content_equal and config_equal and fingerprint_equal and symbols_ok and not missing
+    fresh = all(
+        (
+            content_equal,
+            config_equal,
+            fingerprint_equal,
+            artifacts_ok,
+            symbols_ok,
+            not missing,
+        )
+    )
 
     reason = ""
     if missing:
@@ -89,6 +102,9 @@ def verify_context(project_path: pathlib.Path) -> Dict[str, Any]:
         reason = "configuration changed since the last context render"
     elif not fingerprint_equal:
         reason = "render inputs changed (embedded context docs or tool version)"
+    elif not artifacts_ok:
+        changed = [name for name, item in (artifacts or {}).items() if not item["fresh"]]
+        reason = f"rendered artifact changed: {', '.join(changed)}"
     elif not symbols_ok:
         reason = symbols["reason"]
 

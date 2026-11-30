@@ -27,6 +27,8 @@ class Provenance:
         config_hash: Fingerprint of the effective configuration used to render.
         include_md: Extra markdown globs supplied at render time.
         symbols_present: Whether ``symbols.json`` existed when the render ran.
+        artifact_hashes: Hashes of the rendered artifacts, used by ``verify`` to
+            detect manual edits to committed context files.
     """
 
     source: str
@@ -38,6 +40,7 @@ class Provenance:
     config_hash: Optional[str] = None
     include_md: List[str] = field(default_factory=list)
     symbols_present: bool = False
+    artifact_hashes: Dict[str, str] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the provenance as a plain dictionary."""
@@ -51,6 +54,7 @@ class Provenance:
             "config_hash": self.config_hash,
             "include_md": list(self.include_md),
             "symbols_present": self.symbols_present,
+            "artifact_hashes": dict(self.artifact_hashes),
         }
 
 

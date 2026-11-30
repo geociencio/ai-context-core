@@ -77,6 +77,16 @@ def run_context(
     from ai_context_core.sources.pipeline import compile_context, render_context
 
     proj = pathlib.Path(path).resolve()
+    if check:
+        from ai_context_core.context.verify import verify_context
+
+        report = verify_context(proj)
+        if not report["fresh"]:
+            click.secho(f"Context check failed: {report['reason']}", fg="red", err=True)
+            sys.exit(1)
+        click.echo("Context check: fresh.")
+        return
+
     cfg = load_config(proj)
     click.echo(f"📝 Generating context for {proj.name}...")
     try:
@@ -108,14 +118,6 @@ def run_context(
             "AI_CONTEXT.md, project_context.json, context_manifest.json",
             fg="green",
         )
-        if check:
-            from ai_context_core.context.verify import verify_context
-
-            report = verify_context(proj)
-            if not report["fresh"]:
-                click.secho(f"Context check failed: {report['reason']}", fg="red", err=True)
-                sys.exit(1)
-            click.echo("Context check: fresh.")
     except Exception as e:
         click.secho(f"❌ Error: {e}", fg="red")
         if os.environ.get("DEBUG"):
