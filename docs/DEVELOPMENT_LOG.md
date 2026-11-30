@@ -1,5 +1,14 @@
 # Development Log
 
+## [2026-11-29] Release v5.1.1 — Release Automation & Context Integrity - COMPLETED
+**THEME**: Automate PyPI publishing and make context freshness trustworthy 🔐
+- **Release automation**: tag → draft GitHub Release → version guard, Ruff, tests, `ai-ctx verify`, build, `twine check`, PyPI Trusted Publishing (OIDC) and wheel/sdist assets.
+- **Context gate**: `ai-ctx context --check` is read-only; manifests record artifact hashes so `verify` detects manual edits.
+- **Determinism**: project tree always uses the Python renderer (fixes the `tree` binary CI divergence).
+- **Coverage**: 208 tests, 90% coverage, CI green on Python 3.9–3.13.
+- **Release**: tag `v5.1.1`; package published via the trusted-publishing workflow.
+- **Docs**: CHANGELOG, release notes, README and release process updated. ✅
+
 ## [2026-10-19] Agentic Forge v1.4.2 Hardening & Rollout - COMPLETED
 **THEME**: Make the shared framework releasable and deploy it without breaking sibling consumers 🧱
 - **Framework hardening**: 37 tests, GitHub/Forgejo CI, Ruff 0.17.1, mypy, format, scaffold validation, genericization, `forge.toml` config keys, `--version`, and Python 3.9 `tomli` fallback.

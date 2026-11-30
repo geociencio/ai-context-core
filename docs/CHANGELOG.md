@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.1] - 2026-11-29 - Release automation and context integrity
+
 ### Added
 - **Automated release workflow** `.github/workflows/release.yml`: a tag creates a
   draft GitHub Release; publishing it runs the version guard, Ruff, tests,
