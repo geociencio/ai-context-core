@@ -1,36 +1,28 @@
-"""Project structure visualization."""
+"""Project structure visualization (deterministic, Python-only)."""
 
 import os
 import pathlib
-import subprocess
 
 
 def generate_tree_optimized(project_path: pathlib.Path) -> str:
-    try:
-        result = subprocess.run(
-            [
-                "tree",
-                "-I",
-                "__pycache__|*.pyc|*.pyo|*.pycache|.git|.venv|venv|env",
-                "-a",
-                "--noreport",
-                "-L",
-                "4",
-            ],
-            cwd=project_path,
-            capture_output=True,
-            text=True,
-            timeout=3,
-            check=False,
-        )
-        if result.returncode == 0:
-            return result.stdout[:1500]
-    except Exception:
-        pass
-    return _generate_tree_fallback(project_path)
+    """Return a deterministic, indented project tree.
+
+    The external ``tree`` binary is intentionally not used: its box-drawing
+    output differs from the portable Python renderer, which made local and CI
+    golden reports diverge. Keeping one renderer guarantees deterministic
+    artifacts on every platform.
+
+    Args:
+        project_path: Project root.
+
+    Returns:
+        The rendered tree, starting with ``./``.
+    """
+    return _generate_tree(project_path)
 
 
-def _generate_tree_fallback(project_path: pathlib.Path) -> str:
+def _generate_tree(project_path: pathlib.Path) -> str:
+    """Render an indented tree using only the standard library."""
     tree_lines = ["./"]
     for root, dirs, files in os.walk(project_path):
         depth = root[len(str(project_path)) :].count(os.sep)

@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `scripts/check_release_version.py` verifies that the tag, `pyproject.toml`,
   `__init__.py` fallback and `uv.lock` report the same version.
 
+### Fixed
+- Project structure rendering no longer shells out to the external `tree`
+  binary. The deterministic Python renderer keeps local, CI and golden reports
+  identical across platforms.
+
 ### Changed
 - **Agentic framework v1.4.2**: the `.agent/` submodule is pinned to a hardened
   framework with 37 tooling tests, CI, configurable project commands, Python 3.9

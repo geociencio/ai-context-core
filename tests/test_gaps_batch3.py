@@ -46,16 +46,6 @@ def test_parse_dependency_files_no_toml():
         assert isinstance(result, dict)
 
 
-def test_fs_tree_subprocess_timeout():
-    # Coverage for fs_tree.py lines 27-28
-    from ai_context_core.analyzer.providers.fs_tree import generate_tree_optimized
-
-    with patch("subprocess.run", side_effect=TimeoutError("Timeout")):
-        result = generate_tree_optimized(pathlib.Path("/tmp"))
-        # Should fallback to manual generation
-        assert isinstance(result, str)
-
-
 def test_config_loader_no_tomllib():
     # Coverage for config_loader.py lines 11-15, 48
     from ai_context_core.analyzer.providers.config_loader import load_config

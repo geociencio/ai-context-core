@@ -3,7 +3,7 @@ from unittest.mock import patch, MagicMock
 from ai_context_core.analyzer.providers.fs_scanner import ProjectScanner
 from ai_context_core.analyzer.providers.fs_tree import (
     generate_tree_optimized,
-    _generate_tree_fallback,
+    _generate_tree,
 )
 from ai_context_core.analyzer.providers.fs_cache import load_cache, save_cache, LRUCache
 
@@ -25,19 +25,30 @@ def test_fs_scanner_finalize_empty():
     assert res["python_percentage"] == 0
 
 
-def test_fs_tree_optimized_exception():
-    # Coverage for fs_tree.py line 29-30
-    with patch("subprocess.run", side_effect=Exception("Subprocess failed")):
-        # Should fallback to manual generation
-        with patch(
-            "ai_context_core.analyzer.providers.fs_tree._generate_tree_fallback"
-        ) as mock_fallback:
-            generate_tree_optimized(pathlib.Path("/tmp"))
-            mock_fallback.assert_called()
+def test_fs_tree_uses_python_renderer():
+    with patch(
+        "ai_context_core.analyzer.providers.fs_tree._generate_tree",
+        return_value="./\n",
+    ) as mock_renderer:
+        assert generate_tree_optimized(pathlib.Path("/tmp")) == "./\n"
+        mock_renderer.assert_called_once()
+
+
+def test_fs_tree_is_indented_not_box_drawing(tmp_path):
+    (tmp_path / "core").mkdir()
+    (tmp_path / "core" / "logic.py").write_text("", encoding="utf-8")
+    (tmp_path / "plugin.py").write_text("", encoding="utf-8")
+
+    rendered = generate_tree_optimized(tmp_path)
+
+    assert rendered.startswith("./")
+    assert "    core/" in rendered
+    assert "├" not in rendered
+    assert "└" not in rendered
 
 
 def test_fs_tree_fallback_more_files():
-    # Coverage for fs_tree.py line 47-49 (... +N more)
+    # Coverage for the "... (+N more)" cap.
     with patch("os.walk") as mock_walk:
         # Mock walk returns 11 files to ensure (+3 more)
         mock_walk.return_value = [
@@ -47,7 +58,7 @@ def test_fs_tree_fallback_more_files():
                 ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11"],
             )
         ]
-        res = _generate_tree_fallback(pathlib.Path("/tmp"))
+        res = _generate_tree(pathlib.Path("/tmp"))
         assert "(+3 more)" in res
 
 
