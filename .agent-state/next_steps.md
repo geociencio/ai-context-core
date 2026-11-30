@@ -156,7 +156,7 @@ publisher is configured; publishing the GitHub draft is the human gate. A local
 
 ## 🐛 Known Issues
 
-**None blocking** — 205 package tests + 37 framework tests passing; Ruff
+**None blocking** — 208 package tests + 37 framework tests passing; Ruff
 check/format clean; context health green.
 
 - **Agentic framework**: `forge.py validate`, `--graph`, `--conflicts`,
