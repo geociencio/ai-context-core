@@ -7,9 +7,10 @@
 - [x] `sec_interp` and `qgis-plugin-manager` are pinned to framework **v1.4.2**
   and clean (verified 2026-10-25).
 - [x] PyPI `ai-context-core==5.1.0` is live (confirmed by the maintainer).
-- [ ] One-time before the next release: add the PyPI Trusted Publisher
-  (`geociencio/ai-context-core`, workflow `release.yml`, environment `pypi`) and
-  create the GitHub `pypi` environment (still absent on 2026-11-29).
+- [x] PyPI Trusted Publisher configured by the maintainer and GitHub `pypi`
+  environment created (verified 2026-11-29).
+- [ ] Prepare the next release: bump **5.1.1** (recommended), finalize the
+  CHANGELOG/release notes and push the tag.
 - [ ] Resume with `/start-session`.
 
 ## ✅ Released — agentic-forge v1.4.0 → v1.4.2

@@ -68,8 +68,8 @@ Plan: `docs/maintenance/refactoring_plan_v4.1.0.md` (WS-0..WS-5).
 - **Active Phase**: None — v5.1.0 is live on GitHub and PyPI
 - **Current Metrics**: Package 208/208 tests; framework 37/37 tests; ruff
   check+format clean; quality 94.7
-- **Pending**: one-time PyPI Trusted Publisher + GitHub `pypi` environment
-  configuration before the next tag (verified absent 2026-11-29); sibling
-  framework rollout is complete
-- **Known**: `.github/workflows/release.yml` is active; the first automated
-  publish needs the external trusted-publisher setup.
+- **Pending**: prepare the next release (recommended **5.1.1**); the one-time
+  PyPI Trusted Publisher and GitHub `pypi` environment are configured
+  (2026-11-29); sibling framework rollout is complete
+- **Known**: `.github/workflows/release.yml` is active and OIDC publishing is
+  ready; the next tag is the first end-to-end test.
