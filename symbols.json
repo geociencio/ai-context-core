@@ -1025,13 +1025,13 @@
       "name": "generate_tree_optimized",
       "kind": "function",
       "file": "src/ai_context_core/analyzer/providers/fs_tree.py",
-      "line": 8
+      "line": 7
     },
     {
-      "name": "_generate_tree_fallback",
+      "name": "_generate_tree",
       "kind": "function",
       "file": "src/ai_context_core/analyzer/providers/fs_tree.py",
-      "line": 33
+      "line": 24
     },
     {
       "name": "src/ai_context_core/analyzer/providers/fs_utils.py",
@@ -3231,9 +3231,9 @@
       "line": 168
     },
     {
-      "name": "_generate_tree_fallback",
+      "name": "_generate_tree",
       "file": "src/ai_context_core/analyzer/providers/fs_tree.py",
-      "line": 30
+      "line": 21
     },
     {
       "name": "parse_metadata_content",
@@ -4307,7 +4307,7 @@
     }
   ],
   "_meta": {
-    "content_hash": "sha256:0d5685e1336bfe452663ba93737266132e73f22c25667f4e2cfe0e799ab995cd",
+    "content_hash": "sha256:41fa1c050f6b4ff08f57e7c8554e74aeabcf05219a24b6da816a191f8dd23b2c",
     "tool_version": "5.1.0"
   }
 }
